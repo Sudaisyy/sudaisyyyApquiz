@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KMU Anatomy & Physiology Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --danger: #ef4444;
+            --danger-light: #fee2e2;
+            --warning: #f59e0b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            opacity: 0.03;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle, rgba(99,102,241,0.1) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        /* Header */
+        .header {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo span {
+            font-weight: 400;
+            font-size: 0.9rem;
+            display: block;
+            -webkit-text-fill-color: var(--text-muted);
+            color: var(--text-muted);
+        }
+
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .progress-bar {
+            width: 200px;
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            border-radius: 4px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .progress-text {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            min-width: 60px;
+        }
+
+        /* Timer */
+        .timer {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--bg);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+        }
+
+        .timer.warning {
+            color: var(--warning);
+            background: #fef3c7;
+            animation: pulse 1s infinite;
+        }
+
+        .timer.danger {
+            color: var(--danger);
+            background: var(--danger-light);
+            animation: pulse 0.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            text-align: center;
+            padding: 4rem 2rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .welcome-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .info-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .info-card .number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .info-card .label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2.5rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        /* Question Card */
+        .question-card {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 1.5rem;
+            animation: slideIn 0.5s ease-out;
+            border: 1px solid var(--border);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 0.375rem 1rem;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 9999px;
+            margin-bottom: 1rem;
+        }
+
+        .question-number {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+
+        /* Options */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem 1.5rem;
+            background: var(--bg);
+            border: 2px solid transparent;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .option:hover {
+            background: #f1f5f9;
+            border-color: var(--primary-light);
+            transform: translateX(4px);
+        }
+
+        .option:hover::before {
+            transform: scaleY(1);
+        }
+
+        .option.selected {
+            background: #eef2ff;
+            border-color: var(--primary);
+        }
+
+        .option.selected::before {
+            transform: scaleY(1);
+        }
+
+        .option.correct {
+            background: var(--success-light);
+            border-color: var(--success);
+        }
+
+        .option.correct::before {
+            background: var(--success);
+            transform: scaleY(1);
+        }
+
+        .option.wrong {
+            background: var(--danger-light);
+            border-color: var(--danger);
+        }
+
+        .option.wrong::before {
+            background: var(--danger);
+            transform: scaleY(1);
+        }
+
+        .option-letter {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 12px;
+            background: white;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .option:hover .option-letter {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .option.selected .option-letter {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .option.correct .option-letter {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+
+        .option.wrong .option-letter {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: white;
+        }
+
+        .option-text {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text);
+            line-height: 1.4;
+        }
+
+        .option-icon {
+            margin-left: auto;
+            font-size: 1.25rem;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s ease;
+        }
+
+        .option.correct .option-icon,
+        .option.wrong .option-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+
+        .btn-nav {
+            padding: 0.875rem 1.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: 2px solid var(--border);
+            background: white;
+            color: var(--text);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-nav:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: #eef2ff;
+        }
+
+        .btn-nav:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .btn-submit {
+            padding: 0.875rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+        }
+
+        /* Question Navigator */
+        .question-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: var(--card);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .nav-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 2px solid var(--border);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-muted);
+        }
+
+        .nav-dot:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .nav-dot.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .nav-dot.answered {
+            background: #eef2ff;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .nav-dot.correct-ans {
+            background: var(--success-light);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .nav-dot.wrong-ans {
+            background: var(--danger-light);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        /* Results Screen */
+        .results-screen {
+            text-align: center;
+            padding: 2rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .result-circle {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        .result-circle svg {
+            transform: rotate(-90deg);
+        }
+
+        .result-circle-bg {
+            fill: none;
+            stroke: var(--border);
+            stroke-width: 12;
+        }
+
+        .result-circle-progress {
+            fill: none;
+            stroke: url(#gradient);
+            stroke-width: 12;
+            stroke-linecap: round;
+            stroke-dasharray: 565.48;
+            stroke-dashoffset: 565.48;
+            transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .result-score {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            font-weight: 800;
+        }
+
+        .result-score span {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .result-message {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-submessage {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .stat-card .label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .stat-card.correct .value { color: var(--success); }
+        .stat-card.wrong .value { color: var(--danger); }
+        .stat-card.time .value { color: var(--warning); }
+        .stat-card.accuracy .value { color: var(--primary); }
+
+        /* Review Section */
+        .review-section {
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        .review-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .review-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .review-item:hover {
+            box-shadow: var(--shadow);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .review-status {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+
+        .review-status.correct {
+            background: var(--success-light);
+            color: var(--success);
+        }
+
+        .review-status.wrong {
+            background: var(--danger-light);
+            color: var(--danger);
+        }
+
+        .review-question {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .review-answer {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .review-answer .your-ans {
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .review-answer .correct-ans {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        /* Confetti */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            animation: confetti-fall 3s ease-out forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Hidden */
+        .hidden { display: none !important; }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .header-content {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .progress-bar {
+                width: 120px;
+            }
+
+            .question-card {
+                padding: 1.5rem;
+                border-radius: 20px;
+            }
+
+            .question-text {
+                font-size: 1.1rem;
+            }
+
+            .option {
+                padding: 1rem;
+            }
+
+            .welcome-title {
+                font-size: 1.75rem;
+            }
+
+            .result-score {
+                font-size: 2rem;
+            }
+        }
+
+        /* Section colors */
+        .section-homeostasis { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+        .section-skeletal { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+        .section-joints { background: linear-gradient(135deg, #10b981, #06b6d4); }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <!-- Header -->
+    <header class="header hidden" id="header">
+        <div class="header-content">
+            <div class="logo">KMU Quiz<span>Anatomy & Physiology</span></div>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+                <span class="progress-text" id="progressText">0/60</span>
+                <div class="timer" id="timer">
+                    <span>⏱️</span>
+                    <span id="timerText">60:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+            <div class="welcome-icon">🧠</div>
+            <h1 class="welcome-title">Anatomy & Physiology</h1>
+            <p class="welcome-subtitle">Test your knowledge with 60 carefully crafted MCQs covering Homeostasis, Skeletal System, and Joints.</p>
+
+            <div class="quiz-info">
+                <div class="info-card">
+                    <div class="number">60</div>
+                    <div class="label">Questions</div>
+                </div>
+                <div class="info-card">
+                    <div class="number">60</div>
+                    <div class="label">Minutes</div>
+                </div>
+                <div class="info-card">
+                    <div class="number">3</div>
+                    <div class="label">Sections</div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="startQuiz()">
+                <span>▶</span> Start Quiz
+            </button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="quiz-screen hidden" id="quizScreen">
+            <div class="question-card" id="questionCard">
+                <!-- Dynamic content -->
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn-nav" id="prevBtn" onclick="prevQuestion()" disabled>
+                    ← Previous
+                </button>
+                <button class="btn-submit" id="submitBtn" onclick="submitQuiz()">
+                    Submit Quiz
+                </button>
+                <button class="btn-nav" id="nextBtn" onclick="nextQuestion()">
+                    Next →
+                </button>
+            </div>
+
+            <div class="question-nav" id="questionNav">
+                <!-- Dynamic dots -->
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="results-screen hidden" id="resultsScreen">
+            <svg width="0" height="0">
+                <defs>
+                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#6366f1"/>
+                        <stop offset="100%" style="stop-color:#8b5cf6"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+
+            <div class="result-circle">
+                <svg width="200" height="200" viewBox="0 0 200 200">
+                    <circle class="result-circle-bg" cx="100" cy="100" r="90"/>
+                    <circle class="result-circle-progress" id="resultCircle" cx="100" cy="100" r="90"/>
+                </svg>
+                <div class="result-score">
+                    <span id="scorePercent">0%</span>
+                    <span>Score</span>
+                </div>
+            </div>
+
+            <div class="result-message" id="resultMessage">Great Job!</div>
+            <div class="result-submessage" id="resultSubmessage">You completed the quiz</div>
+
+            <div class="stats-grid">
+                <div class="stat-card correct">
+                    <div class="value" id="correctCount">0</div>
+                    <div class="label">Correct</div>
+                </div>
+                <div class="stat-card wrong">
+                    <div class="value" id="wrongCount">0</div>
+                    <div class="label">Wrong</div>
+                </div>
+                <div class="stat-card time">
+                    <div class="value" id="timeTaken">0:00</div>
+                    <div class="label">Time Taken</div>
+                </div>
+                <div class="stat-card accuracy">
+                    <div class="value" id="accuracy">0%</div>
+                    <div class="label">Accuracy</div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="restartQuiz()">
+                <span>↻</span> Retake Quiz
+            </button>
+
+            <div class="review-section" id="reviewSection">
+                <div class="review-title">Review Answers</div>
+                <div id="reviewList"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="confetti-container" id="confetti"></div>
+
+    <script>
+        // Quiz Data
+        const quizData = [
+            // Section 1: Homeostasis & Cellular Adaptation
+            { section: "Homeostasis & Cellular Adaptation", question: "Which of the following is the best example of a negative feedback mechanism?", options: ["Blood clotting", "Uterine contractions during childbirth", "Regulation of blood glucose level", "Lactation (milk production)"], answer: 2 },
+            { section: "Homeostasis & Cellular Adaptation", question: "In a feedback loop, which component detects the change in the environment?", options: ["Control center", "Effector", "Receptor (Sensor)", "Integrator"], answer: 2 },
+            { section: "Homeostasis & Cellular Adaptation", question: "What is the primary objective of homeostasis?", options: ["To maintain a completely static internal environment", "To maintain a dynamic state of equilibrium within a narrow range", "To increase the body's metabolic rate constantly", "To stop all cellular activity during stress"], answer: 1 },
+            { section: "Homeostasis & Cellular Adaptation", question: "An increase in the size of individual cells, leading to an increase in the size of the organ, is called:", options: ["Hyperplasia", "Hypertrophy", "Metaplasia", "Atrophy"], answer: 1 },
+            { section: "Homeostasis & Cellular Adaptation", question: "The replacement of one adult cell type by another adult cell type (like in a smoker's airways) is known as:", options: ["Dysplasia", "Atrophy", "Metaplasia", "Hyperplasia"], answer: 2 },
+            { section: "Homeostasis & Cellular Adaptation", question: "When a person's leg is kept in a plaster cast for two months, the muscle size decreases due to:", options: ["Pathological hypertrophy", "Physiological hyperplasia", "Disuse atrophy", "Denervation atrophy"], answer: 2 },
+            { section: "Homeostasis & Cellular Adaptation", question: "Uterine enlargement during pregnancy is a classic example of:", options: ["Pathological hypertrophy", "Physiological hypertrophy and hyperplasia combined", "Metaplasia", "Atrophy"], answer: 1 },
+            { section: "Homeostasis & Cellular Adaptation", question: "Positive feedback loops are rare in the human body because they:", options: ["Maintain stability", "Reverse the original stimulus", "Amplify the original stimulus away from homeostasis", "Only occur in males"], answer: 2 },
+            { section: "Homeostasis & Cellular Adaptation", question: "Which organ acts as the primary control center for regulating body temperature?", options: ["Heart", "Liver", "Hypothalamus", "Skin"], answer: 2 },
+            { section: "Homeostasis & Cellular Adaptation", question: "Decreased blood supply to a tissue (ischemia) leads to cellular adaptation or injury. If the tissue shrinks, it is called:", options: ["Hypertrophy", "Ischemic atrophy", "Metaplasia", "Dysplasia"], answer: 1 },
+            { section: "Homeostasis & Cellular Adaptation", question: "Which cell adaptation is considered a pre-cancerous change if the stimulus persists?", options: ["Atrophy", "Hypertrophy", "Dysplasia", "Metaplasia"], answer: 2 },
+            { section: "Homeostasis & Cellular Adaptation", question: "Breast development during puberty is stimulated by hormones. This is an example of:", options: ["Pathological hyperplasia", "Physiological hyperplasia", "Metaplasia", "Hypertrophy"], answer: 1 },
+            { section: "Homeostasis & Cellular Adaptation", question: "In a negative feedback loop, the 'Effector' is responsible for:", options: ["Analyzing the input signal", "Receiving the initial stimulus", "Carrying out the response to reverse the change", "Sending information to the sensor"], answer: 2 },
+            { section: "Homeostasis & Cellular Adaptation", question: "What happens during cellular atrophy?", options: ["Cell number increases", "Cell size decreases due to loss of substance", "Cells change into a completely different shape", "Cells divide rapidly"], answer: 1 },
+            { section: "Homeostasis & Cellular Adaptation", question: "Myocardial infarction (heart attack) triggers cellular changes. Before death, heart cells facing high blood pressure undergo:", options: ["Atrophy", "Metaplasia", "Pathological hypertrophy", "Physiological hyperplasia"], answer: 2 },
+            { section: "Homeostasis & Cellular Adaptation", question: "Which of the following fluid compartments contains the majority of the body's water?", options: ["Interstitial fluid", "Intracellular fluid (ICF)", "Plasma", "Lymph"], answer: 1 },
+            { section: "Homeostasis & Cellular Adaptation", question: "Extracellular fluid (ECF) consists of:", options: ["Plasma only", "Interstitial fluid and intracellular fluid", "Plasma and Interstitial fluid", "Cytoplasm"], answer: 2 },
+            { section: "Homeostasis & Cellular Adaptation", question: "The normal internal core body temperature is maintained around:", options: ["35°C", "37°C", "39°C", "41°C"], answer: 1 },
+            { section: "Homeostasis & Cellular Adaptation", question: "Which of these is a response to cold temperature to maintain homeostasis?", options: ["Sweating", "Vasodilation of skin blood vessels", "Vasoconstriction of skin blood vessels and shivering", "Decreased metabolic rate"], answer: 2 },
+            { section: "Homeostasis & Cellular Adaptation", question: "Compensatory hyperplasia occurs when:", options: ["A tissue is chronically irritated", "Part of an organ is removed or damaged (e.g., Liver regeneration)", "Hormones decrease in the body", "Nerve supply is cut off"], answer: 1 },
+
+            // Section 2: The Skeletal System
+            { section: "The Skeletal System", question: "How many bones are present in the adult human skeleton?", options: ["80", "126", "206", "270"], answer: 2 },
+            { section: "The Skeletal System", question: "Which of the following bones belongs to the Axial Skeleton?", options: ["Femur", "Scapula", "Sternum", "Radius"], answer: 2 },
+            { section: "The Skeletal System", question: "The shaft of a long bone is anatomically known as the:", options: ["Epiphysis", "Diaphysis", "Metaphysis", "Periosteum"], answer: 1 },
+            { section: "The Skeletal System", question: "Which type of bone cell is responsible for bone resorption (breaking down bone matrix)?", options: ["Osteoblast", "Osteoclast", "Osteocyte", "Osteogenic cell"], answer: 1 },
+            { section: "The Skeletal System", question: "The dense, hard outer layer of bone tissue is called:", options: ["Spongy bone", "Cancellous bone", "Compact bone", "Trabecular bone"], answer: 2 },
+            { section: "The Skeletal System", question: "The membrane that lines the outside of the bone and contains blood vessels and nerves is the:", options: ["Endosteum", "Perichondrium", "Periosteum", "Synovial membrane"], answer: 2 },
+            { section: "The Skeletal System", question: "Red bone marrow is primarily responsible for:", options: ["Fat storage", "Hemopoiesis (blood cell production)", "Calcium storage", "Collagen synthesis"], answer: 1 },
+            { section: "The Skeletal System", question: "Yellow bone marrow consists mainly of:", options: ["White blood cells", "Red blood cells", "Adipose (fat) tissue", "Elastic cartilage"], answer: 2 },
+            { section: "The Skeletal System", question: "The structural unit of compact bone is called:", options: ["Osteon (Haversian system)", "Trabeculae", "Canaliculi", "Lacunae"], answer: 0 },
+            { section: "The Skeletal System", question: "Flat bones, such as the bones of the skull, develop through which process?", options: ["Endochondral ossification", "Intramembranous ossification", "Interstitial growth", "Appositional growth"], answer: 1 },
+            { section: "The Skeletal System", question: "The epiphyseal plate (growth plate) is responsible for:", options: ["Bone growth in width", "Bone growth in length", "Bone healing after fracture", "Calcium absorption"], answer: 1 },
+            { section: "The Skeletal System", question: "Which hormone increases blood calcium levels by stimulating osteoclasts?", options: ["Calcitonin", "Thyroid hormone", "Parathyroid Hormone (PTH)", "Insulin"], answer: 2 },
+            { section: "The Skeletal System", question: "How many vertebrae are present in the Cervical region of the vertebral column?", options: ["5", "7", "12", "4"], answer: 1 },
+            { section: "The Skeletal System", question: "The only movable bone of the skull is the:", options: ["Maxilla", "Zygomatic", "Mandible", "Temporal"], answer: 2 },
+            { section: "The Skeletal System", question: "Which bone is commonly known as the 'Collarbone'?", options: ["Scapula", "Clavicle", "Sternum", "Humerus"], answer: 1 },
+            { section: "The Skeletal System", question: "The longest, heaviest, and strongest bone in the human body is the:", options: ["Tibia", "Fibula", "Femur", "Humerus"], answer: 2 },
+            { section: "The Skeletal System", question: "Tiny channels that connect lacunae to allow osteocytes to share nutrients are called:", options: ["Haversian canals", "Volkmann's canals", "Canaliculi", "Perforating fibers"], answer: 2 },
+            { section: "The Skeletal System", question: "The patella is an example of which type of bone?", options: ["Flat bone", "Short bone", "Irregular bone", "Sesamoid bone"], answer: 3 },
+            { section: "The Skeletal System", question: "Which of the following is a function of the skeletal system?", options: ["Mineral homeostasis (Calcium & Phosphorus storage)", "Protection of vital organs", "Assistance in movement", "All of the above"], answer: 3 },
+            { section: "The Skeletal System", question: "Deficiency of Vitamin D in children leads to a bone softening disease called:", options: ["Osteoporosis", "Rickets", "Osteomalacia", "Osteoarthritis"], answer: 1 },
+
+            // Section 3: Joints
+            { section: "Joints", question: "The functional classification of joints is based on:", options: ["The type of connective tissue holding bones together", "The presence or absence of a joint cavity", "The amount of movement permitted by the joint", "The shape of the articulating bones"], answer: 2 },
+            { section: "Joints", question: "An immovable joint is functionally classified as a:", options: ["Diarthrosis", "Amphiarthrosis", "Synarthrosis", "Symphysis"], answer: 2 },
+            { section: "Joints", question: "Slices of the skull (Sutures) are examples of which structural class of joint?", options: ["Cartilaginous joints", "Fibrous joints", "Synovial joints", "Diarthrodial joints"], answer: 1 },
+            { section: "Joints", question: "Joints that are freely movable are classified as:", options: ["Synarthroses", "Amphiarthroses", "Diarthroses", "Gomphoses"], answer: 2 },
+            { section: "Joints", question: "The pubic symphysis and intervertebral discs are examples of:", options: ["Fibrous joints", "Synovial joints", "Cartilaginous joints", "Synchondroses"], answer: 2 },
+            { section: "Joints", question: "Which of the following is NOT a feature of a synovial joint?", options: ["Articular cartilage", "Synovial fluid", "Joint capsule", "Periodontal ligament"], answer: 3 },
+            { section: "Joints", question: "Synovial fluid is secreted by:", options: ["Articular cartilage", "Synovial membrane", "Fibrous capsule", "Osteocytes"], answer: 1 },
+            { section: "Joints", question: "The shoulder joint and hip joint are examples of which type of synovial joint?", options: ["Hinge joint", "Pivot joint", "Ball-and-socket joint", "Planar joint"], answer: 2 },
+            { section: "Joints", question: "The elbow joint and knee joint are examples of:", options: ["Hinge joints", "Saddle joints", "Condyloid joints", "Pivot joints"], answer: 0 },
+            { section: "Joints", question: "Which joint allows for rotation movement, such as turning your head side to side (between Atlas and Axis)?", options: ["Hinge joint", "Pivot joint", "Gliding joint", "Ball-and-socket joint"], answer: 1 },
+            { section: "Joints", question: "The thumb joint (first carpometacarpal joint) is a classic example of a:", options: ["Condyloid joint", "Saddle joint", "Pivot joint", "Hinge joint"], answer: 1 },
+            { section: "Joints", question: "Movement that decreases the angle between two articulating bones is called:", options: ["Extension", "Flexion", "Abduction", "Adduction"], answer: 1 },
+            { section: "Joints", question: "Moving a limb away from the midline of the body is called:", options: ["Adduction", "Abduction", "Rotation", "Circumduction"], answer: 1 },
+            { section: "Joints", question: "Turning the palm of the hand upwards or anteriorly is called:", options: ["Pronation", "Supination", "Inversion", "Eversion"], answer: 1 },
+            { section: "Joints", question: "Sacroiliac joint allows slight gliding movements. It is a:", options: ["Planar (Gliding) joint", "Hinge joint", "Saddle joint", "Ball and socket joint"], answer: 0 },
+            { section: "Joints", question: "What type of tissue covers the articulating surfaces of bones in a synovial joint?", options: ["Fibrocartilage", "Elastic cartilage", "Hyaline cartilage", "Dense irregular connective tissue"], answer: 2 },
+            { section: "Joints", question: "Fluid-filled sacs that cushion the movement of one body part over another near synovial joints are called:", options: ["Ligaments", "Tendons", "Bursae", "Menisci"], answer: 2 },
+            { section: "Joints", question: "Bending the foot at the ankle in the direction of the superior surface (bringing toes up) is:", options: ["Plantar flexion", "Dorsiflexion", "Inversion", "Eversion"], answer: 1 },
+            { section: "Joints", question: "A movement that combines flexion, extension, abduction, and adduction in a continuous sequence is:", options: ["Rotation", "Circumduction", "Protraction", "Retraction"], answer: 1 },
+            { section: "Joints", question: "Autoimmune inflammation targeting the synovial membrane of joints is known as:", options: ["Osteoarthritis", "Gouty arthritis", "Rheumatoid arthritis", "Infectious arthritis"], answer: 2 }
+        ];
+
+        // State
+        let currentQuestion = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let timeRemaining = 3600; // 60 minutes in seconds
+        let timerInterval;
+        let startTime;
+        let isSubmitted = false;
+
+        // Section colors mapping
+        const sectionColors = {
+            "Homeostasis & Cellular Adaptation": "section-homeostasis",
+            "The Skeletal System": "section-skeletal",
+            "Joints": "section-joints"
+        };
+
+        function startQuiz() {
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('header').classList.remove('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+
+            startTime = Date.now();
+            startTimer();
+            renderQuestion();
+            renderQuestionNav();
+            updateProgress();
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            document.getElementById('timerText').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+            const timerEl = document.getElementById('timer');
+            timerEl.classList.remove('warning', 'danger');
+
+            if (timeRemaining <= 300) { // 5 minutes
+                timerEl.classList.add('danger');
+            } else if (timeRemaining <= 600) { // 10 minutes
+                timerEl.classList.add('warning');
+            }
+        }
+
+        function renderQuestion() {
+            const q = quizData[currentQuestion];
+            const card = document.getElementById('questionCard');
+            const letters = ['A', 'B', 'C', 'D'];
+
+            const sectionClass = sectionColors[q.section] || '';
+
+            let optionsHTML = '';
+            for (let i = 0; i < q.options.length; i++) {
+                const isSelected = userAnswers[currentQuestion] === i;
+                const isCorrect = isSubmitted && i === q.answer;
+                const isWrong = isSubmitted && isSelected && i !== q.answer;
+
+                let classes = 'option';
+                if (isSelected) classes += ' selected';
+                if (isCorrect) classes += ' correct';
+                if (isWrong) classes += ' wrong';
+
+                let icon = '';
+                if (isCorrect) icon = '✓';
+                if (isWrong) icon = '✗';
+
+                optionsHTML += `
+                    <div class="${classes}" onclick="selectOption(${i})" ${isSubmitted ? 'style="cursor:default"' : ''}>
+                        <div class="option-letter">${letters[i]}</div>
+                        <div class="option-text">${q.options[i]}</div>
+                        <div class="option-icon">${icon}</div>
+                    </div>
+                `;
+            }
+
+            card.innerHTML = `
+                <div class="section-badge ${sectionClass}">${q.section}</div>
+                <div class="question-number">Question ${currentQuestion + 1} of ${quizData.length}</div>
+                <div class="question-text">${q.question}</div>
+                <div class="options">${optionsHTML}</div>
+            `;
+
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').textContent = 
+                currentQuestion === quizData.length - 1 ? 'Finish →' : 'Next →';
+
+            if (isSubmitted) {
+                document.getElementById('submitBtn').classList.add('hidden');
+                document.getElementById('nextBtn').disabled = false;
+            }
+        }
+
+        function selectOption(index) {
+            if (isSubmitted) return;
+            userAnswers[currentQuestion] = index;
+            renderQuestion();
+            renderQuestionNav();
+            updateProgress();
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+                updateQuestionNav();
+            } else if (!isSubmitted) {
+                submitQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+                updateQuestionNav();
+            }
+        }
+
+        function renderQuestionNav() {
+            const nav = document.getElementById('questionNav');
+            let html = '';
+
+            for (let i = 0; i < quizData.length; i++) {
+                let classes = 'nav-dot';
+                if (i === currentQuestion) classes += ' active';
+                else if (isSubmitted) {
+                    if (userAnswers[i] === quizData[i].answer) classes += ' correct-ans';
+                    else if (userAnswers[i] !== null) classes += ' wrong-ans';
+                } else if (userAnswers[i] !== null) classes += ' answered';
+
+                html += `<div class="${classes}" onclick="goToQuestion(${i})">${i + 1}</div>`;
+            }
+
+            nav.innerHTML = html;
+        }
+
+        function updateQuestionNav() {
+            const dots = document.querySelectorAll('.nav-dot');
+            dots.forEach((dot, i) => {
+                dot.classList.remove('active');
+                if (i === currentQuestion) dot.classList.add('active');
+            });
+        }
+
+        function goToQuestion(index) {
+            currentQuestion = index;
+            renderQuestion();
+            updateQuestionNav();
+        }
+
+        function updateProgress() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            const percent = (answered / quizData.length) * 100;
+            document.getElementById('progressFill').style.width = `${percent}%`;
+            document.getElementById('progressText').textContent = `${answered}/${quizData.length}`;
+        }
+
+        function submitQuiz() {
+            if (isSubmitted) return;
+
+            const unanswered = userAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                if (!confirm(`You have ${unanswered} unanswered question(s). Are you sure you want to submit?`)) {
+                    return;
+                }
+            }
+
+            isSubmitted = true;
+            clearInterval(timerInterval);
+
+            // Calculate results
+            let correct = 0;
+            let wrong = 0;
+
+            for (let i = 0; i < quizData.length; i++) {
+                if (userAnswers[i] === quizData[i].answer) correct++;
+                else if (userAnswers[i] !== null) wrong++;
+            }
+
+            const unansweredCount = quizData.length - correct - wrong;
+            const scorePercent = Math.round((correct / quizData.length) * 100);
+            const accuracy = correct + wrong > 0 ? Math.round((correct / (correct + wrong)) * 100) : 0;
+
+            // Time taken
+            const timeTaken = Math.floor((Date.now() - startTime) / 1000);
+            const mins = Math.floor(timeTaken / 60);
+            const secs = timeTaken % 60;
+
+            // Show results
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('header').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+
+            // Animate score circle
+            setTimeout(() => {
+                const circle = document.getElementById('resultCircle');
+                const circumference = 2 * Math.PI * 90;
+                const offset = circumference - (scorePercent / 100) * circumference;
+                circle.style.strokeDashoffset = offset;
+            }, 300);
+
+            document.getElementById('scorePercent').textContent = `${scorePercent}%`;
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('wrongCount').textContent = wrong;
+            document.getElementById('timeTaken').textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+            document.getElementById('accuracy').textContent = `${accuracy}%`;
+
+            // Result message
+            let message, submessage;
+            if (scorePercent >= 90) {
+                message = "Outstanding! 🎉";
+                submessage = "You have mastered Anatomy & Physiology!";
+                createConfetti();
+            } else if (scorePercent >= 70) {
+                message = "Great Job! 👏";
+                submessage = "You have a solid understanding of the material.";
+                createConfetti();
+            } else if (scorePercent >= 50) {
+                message = "Good Effort! 💪";
+                submessage = "Keep studying to improve your score.";
+            } else {
+                message = "Keep Learning! 📚";
+                submessage = "Review the material and try again.";
+            }
+
+            document.getElementById('resultMessage').textContent = message;
+            document.getElementById('resultSubmessage').textContent = submessage;
+
+            // Render review
+            renderReview();
+        }
+
+        function renderReview() {
+            const reviewList = document.getElementById('reviewList');
+            let html = '';
+
+            for (let i = 0; i < quizData.length; i++) {
+                const q = quizData[i];
+                const isCorrect = userAnswers[i] === q.answer;
+                const letters = ['A', 'B', 'C', 'D'];
+
+                if (isCorrect) continue; // Only show wrong answers in review
+
+                html += `
+                    <div class="review-item">
+                        <div class="review-header">
+                            <div class="review-status wrong">✗</div>
+                            <div style="font-size: 0.875rem; color: var(--text-muted);">Q${i + 1} · ${q.section}</div>
+                        </div>
+                        <div class="review-question">${q.question}</div>
+                        <div class="review-answer">
+                            ${userAnswers[i] !== null 
+                                ? `<span>Your answer: <span class="your-ans">${letters[userAnswers[i]]}) ${q.options[userAnswers[i]]}</span></span>` 
+                                : '<span style="color: var(--warning);">Not answered</span>'}
+                            <br>
+                            <span>Correct answer: <span class="correct-ans">${letters[q.answer]}) ${q.options[q.answer]}</span></span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (html === '') {
+                html = '<div style="text-align: center; padding: 2rem; color: var(--success); font-weight: 600;">🎉 Perfect score! No mistakes to review!</div>';
+            }
+
+            reviewList.innerHTML = html;
+        }
+
+        function createConfetti() {
+            const container = document.getElementById('confetti');
+            const colors = ['#6366f1', '#8b5cf6', '#10b981', '#f59e0b', '#ef4444', '#06b6d4'];
+
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.width = (Math.random() * 8 + 6) + 'px';
+                confetti.style.height = (Math.random() * 8 + 6) + 'px';
+                container.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            timeRemaining = 3600;
+            isSubmitted = false;
+
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('welcomeScreen').classList.remove('hidden');
+
+            // Reset circle
+            document.getElementById('resultCircle').style.strokeDashoffset = 565.48;
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('quizScreen').classList.contains('hidden')) return;
+
+            if (e.key === 'ArrowRight') nextQuestion();
+            if (e.key === 'ArrowLeft') prevQuestion();
+            if (e.key >= '1' && e.key <= '4') {
+                const index = parseInt(e.key) - 1;
+                if (index < quizData[currentQuestion].options.length) {
+                    selectOption(index);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
